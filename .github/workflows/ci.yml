@@ -1,0 +1,30 @@
+name: Validate Oracle gateway
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - name: Test input validation without Oracle
+        run: mvn -B -ntp test -Dtest=ParametroValidatorTest
+      - name: Start Oracle and wait for the initialization scripts
+        run: docker compose up -d --wait --wait-timeout 600 oracle
+      - name: Run the complete suite
+        run: mvn -B -ntp verify -DfailIfNoTests=true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-results
+          path: target/surefire-reports/TEST-*.xml
+      - if: always()
+        run: docker compose down
