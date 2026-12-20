@@ -1,6 +1,6 @@
 # nucleo-validacao
 
-> **Java 21+ | Spring Boot 3.2 | Oracle Database Free 23c | PL/SQL | Maven | Docker | REST API | Spring Data JPA | Spring JDBC | Jackson YAML | Feign Client | Testcontainers**
+> **Java 17+ | Spring Boot 3.2 | Oracle Database Free 23c | PL/SQL | Maven | Docker | REST API | Spring Data JPA | Spring JDBC | Jackson YAML | Feign Client | Testcontainers**
 
 > Gateway generico para execucao de grupos de validacoes bancarias via PL/SQL. A aplicacao Java atua como intermediario que descobre, valida e executa procedures Oracle associadas a contextos de negocio bancario, consolidando resultados e registrando auditoria independente.
 
@@ -8,7 +8,7 @@
 
 | Camada        | Tecnologia                          |
 |---------------|--------------------------------------|
-| Runtime       | Java 21+ (Corretto)                  |
+| Runtime       | Java 17+ (Corretto)                  |
 | Framework     | Spring Boot 3.2.5                    |
 | JDBC          | Spring JDBC + Oracle JDBC (CallableStatement) |
 | Banco de dados| Oracle Database Free 23c            |
